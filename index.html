@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CityPulse Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    header { display:flex; justify-content:space-between; align-items:center; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align:left; }
+    th { background: #f0f0f0; }
+    .btn { padding:8px 12px; border-radius:6px; border:1px solid #333; text-decoration:none; color:#111;}
+    .btn-primary { background:#111; color:#fff; }
+    .pill { padding:2px 8px; border-radius:999px; font-size:12px; }
+    .high { background:#fdd; }
+    .medium { background:#ffd; }
+    .low { background:#dfd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CityPulse Dashboard</h1>
+    <div>
+      <a href="{{ url_for('ingest_demo') }}" class="btn btn-primary">Ingest Demo Issues</a>
+      <a href="{{ url_for('report') }}" class="btn">Weekly Report</a>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  {% if summary %}
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Severity</th>
+      <th>Count</th>
+    </tr>
+    {% for row in summary %}
+    <tr>
+      <td>{{ row['type'] }}</td>
+      <td>{{ row['severity'] }}</td>
+      <td>{{ row['count'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No data yet. Click "Ingest Demo Issues" to load sample issues.</p>
+  {% endif %}
+
+  <h2>All Issues</h2>
+  {% if issues %}
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Type</th>
+      <th>Lat</th>
+      <th>Lon</th>
+      <th>Depth</th>
+      <th>Reports</th>
+      <th>Timestamp</th>
+      <th>Severity</th>
+    </tr>
+    {% for i in issues %}
+    <tr>
+      <td>{{ i['id'] }}</td>
+      <td>{{ i['type'] }}</td>
+      <td>{{ i['lat'] }}</td>
+      <td>{{ i['lon'] }}</td>
+      <td>{{ i['depth'] }}</td>
+      <td>{{ i['reports'] }}</td>
+      <td>{{ i['timestamp'] }}</td>
+      <td>
+        <span class="pill {{ i['severity'] }}">
+          {{ i['severity'] }}
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No issues in the database.</p>
+  {% endif %}
+</body>
+</html>
